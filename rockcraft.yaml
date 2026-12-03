@@ -8,8 +8,7 @@ description: |
   The result has long been the number one web server on the Internet.
 
 base: bare
-# TODO: Update once 26.10 is stabilized
-build-base: devel
+build-base: ubuntu@26.10
 
 platforms:
   amd64:
@@ -36,26 +35,15 @@ parts:
   apache2:
     plugin: nil
 
-    # TODO: Uncomment once 26.10 is stabilized
-    # stage-packages:
-    #   - base-files_base
-    #   - base-files_chisel
-    #   - base-files_release-info
-    #   - base-passwd_data
-    #   - apache2_core
-    #   - apache2_index
-    #   - tzdata_zoneinfo
+    stage-packages:
+      - base-files_base
+      - base-files_chisel
+      - base-files_release-info
+      - base-passwd_data
+      - apache2_core
+      - apache2_index
+      - tzdata_zoneinfo
 
-    # TODO: Remove once 26.10 is stabilized
-    override-build: |
-      craftctl default
-      chisel cut --release ubuntu-26.10 --root ${CRAFT_PART_INSTALL} \
-        base-files_base \
-        base-files_release-info \
-        base-passwd_data \
-        apache2_core \
-        apache2_index \
-        tzdata_zoneinfo
     override-prime: |
       craftctl default
       echo "" > ${CRAFT_PRIME}/etc/apache2/envvars
@@ -65,19 +53,10 @@ parts:
     source: .
     source-type: local
 
-    # TODO: Uncomment once 26.10 is stabilized
-    # stage-packages:
-    #   - coreutils_mkdir
-    #   - coreutils_chown
-    #   - dash_bins
-
-    # TODO: Remove once 26.10 is stabilized
-    override-build: |
-      craftctl default
-      chisel cut --release ubuntu-26.10 --root ${CRAFT_PART_INSTALL} \
-        coreutils_mkdir \
-        coreutils_chown \
-        dash_bins
+    stage-packages:
+      - coreutils_mkdir
+      - coreutils_chown
+      - dash_bins
 
     organize: 
       'start-apache.sh': usr/local/bin/start-apache.sh
